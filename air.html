@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rutgers AIR - Association of Indians at Rutgers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+        
+        .heritage-gradient {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 25%, #ffffff 50%, #138808 75%, #004cff 100%);
+        }
+        
+        .cultural-bg {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating-delayed {
+            animation: float 6s ease-in-out infinite;
+            animation-delay: -3s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .mandala-pattern {
+            background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.1) 2px, transparent 2px);
+            background-size: 30px 30px;
+        }
+        
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .timeline-item {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s ease;
+        }
+        
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .event-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85));
+            backdrop-filter: blur(10px);
+        }
+        
+        .cultural-icon {
+            font-size: 3rem;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+        }
+    </style>
+</head>
+<body class="font-['Poppins'] bg-gray-50 overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <div class="text-2xl">🇮🇳</div>
+                    <div>
+                        <div class="text-2xl font-bold text-orange-600">Rutgers AIR</div>
+                        <div class="text-sm text-gray-600">Association of Indians at Rutgers</div>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <button class="text-gray-700 hover:text-orange-600 transition-colors duration-300" onclick="scrollToSection('about')">About</button>
+                    <button class="text-gray-700 hover:text-orange-600 transition-colors duration-300" onclick="scrollToSection('events')">Events</button>
+                    <button class="text-gray-700 hover:text-orange-600 transition-colors duration-300" onclick="scrollToSection('leadership')">Leadership</button>
+                    <button class="text-gray-700 hover:text-orange-600 transition-colors duration-300" onclick="scrollToSection('join')">Join Us</button>
+                </div>
+                <button id="menuToggle" class="md:hidden text-2xl text-gray-700">☰</button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed top-0 right-0 h-full w-64 bg-white shadow-xl transform translate-x-full transition-transform duration-300 z-50 md:hidden">
+        <div class="p-6">
+            <button id="closeMenu" class="text-2xl mb-8 text-gray-700">✕</button>
+            <div class="space-y-6">
+                <button class="block text-gray-700 hover:text-orange-600 transition-colors duration-300" onclick="scrollToSection('about')">About</button>
+                <button class="block text-gray-700 hover:text-orange-600 transition-colors duration-300" onclick="scrollToSection('events')">Events</button>
+                <button class="block text-gray-700 hover:text-orange-600 transition-colors duration-300" onclick="scrollToSection('leadership')">Leadership</button>
+                <button class="block text-gray-700 hover:text-orange-600 transition-colors duration-300" onclick="scrollToSection('join')">Join Us</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="heritage-gradient py-20 px-6 text-center mandala-pattern">
+        <div class="max-w-4xl mx-auto">
+            <div class="floating">
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 text-shadow">Rutgers AIR</h1>
+                <p class="text-xl md:text-2xl text-white mb-4 text-shadow">Association of Indians at Rutgers</p>
+                <p class="text-lg text-white opacity-90 mb-8 text-shadow">Celebrating 60+ Years of South Asian Heritage & Culture</p>
+            </div>
+            <div class="floating-delayed">
+                <button class="bg-white text-orange-600 px-8 py-4 rounded-full font-bold text-lg hover-lift shadow-lg" onclick="scrollToSection('about')">
+                    Discover Our Legacy
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Heritage Timeline -->
+    <section class="py-20 px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Our Heritage</h2>
+            <div class="relative">
+                <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-orange-300"></div>
+                <div class="space-y-12">
+                    <div class="timeline-item flex items-center">
+                        <div class="w-1/2 pr-8 text-right">
+                            <div class="bg-orange-100 p-6 rounded-lg hover-lift">
+                                <h3 class="text-xl font-bold text-orange-800 mb-2">1960s</h3>
+                                <p class="text-gray-700">Founded as one of the first South Asian student organizations at Rutgers University</p>
+                            </div>
+                        </div>
+                        <div class="w-8 h-8 bg-orange-500 rounded-full border-4 border-white shadow-lg z-10"></div>
+                        <div class="w-1/2 pl-8"></div>
+                    </div>
+                    
+                    <div class="timeline-item flex items-center">
+                        <div class="w-1/2 pr-8"></div>
+                        <div class="w-8 h-8 bg-orange-500 rounded-full border-4 border-white shadow-lg z-10"></div>
+                        <div class="w-1/2 pl-8">
+                            <div class="bg-orange-100 p-6 rounded-lg hover-lift">
+                                <h3 class="text-xl font-bold text-orange-800 mb-2">1980s-90s</h3>
+                                <p class="text-gray-700">Established the annual AIR Show, becoming a cornerstone cultural event</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item flex items-center">
+                        <div class="w-1/2 pr-8 text-right">
+                            <div class="bg-orange-100 p-6 rounded-lg hover-lift">
+                                <h3 class="text-xl font-bold text-orange-800 mb-2">2000s</h3>
+                                <p class="text-gray-700">Became the umbrella organization for South Asian groups across Rutgers campuses</p>
+                            </div>
+                        </div>
+                        <div class="w-8 h-8 bg-orange-500 rounded-full border-4 border-white shadow-lg z-10"></div>
+                        <div class="w-1/2 pl-8"></div>
+                    </div>
+                    
+                    <div class="timeline-item flex items-center">
+                        <div class="w-1/2 pr-8"></div>
+                        <div class="w-8 h-8 bg-orange-500 rounded-full border-4 border-white shadow-lg z-10"></div>
+                        <div class="w-1/2 pl-8">
+                            <div class="bg-orange-100 p-6 rounded-lg hover-lift">
+                                <h3 class="text-xl font-bold text-orange-800 mb-2">Today</h3>
+                                <p class="text-gray-700">Multi-generational leadership with strong digital presence and campus involvement</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="py-20 px-6 bg-gradient-to-br from-orange-50 to-yellow-50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">About AIR</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="event-card p-8 rounded-xl hover-lift text-center">
+                    <div class="cultural-icon mb-4">🎭</div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-800">Cultural Preservation</h3>
+                    <p class="text-gray-600">Celebrating and preserving South Asian traditions, arts, and heritage for future generations at Rutgers.</p>
+                </div>
+                <div class="event-card p-8 rounded-xl hover-lift text-center">
+                    <div class="cultural-icon mb-4">🤝</div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-800">Inclusive Community</h3>
+                    <p class="text-gray-600">Building bridges across cultures while maintaining our inclusive mission for all students.</p>
+                </div>
+                <div class="event-card p-8 rounded-xl hover-lift text-center">
+                    <div class="cultural-icon mb-4">🌟</div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-800">Campus Leadership</h3>
+                    <p class="text-gray-600">Serving as the umbrella organization for South Asian groups with multi-generational leadership.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Interactive Stats -->
+    <section class="py-20 px-6 cultural-bg text-white">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-12">Our Impact</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="hover-lift cursor-pointer" onclick="animateCounter('years', 60)">
+                    <div class="text-5xl font-bold mb-2" id="years">0</div>
+                    <div class="text-lg opacity-90">Years of Heritage</div>
+                </div>
+                <div class="hover-lift cursor-pointer" onclick="animateCounter('members', 40)">
+                    <div class="text-5xl font-bold mb-2" id="members">0</div>
+                    <div class="text-lg opacity-90">Active Members</div>
+                </div>
+                <div class="hover-lift cursor-pointer" onclick="animateCounter('events', 5)">
+                    <div class="text-5xl font-bold mb-2" id="events">0</div>
+                    <div class="text-lg opacity-90">Annual Events</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Events Section -->
+    <section id="events" class="py-20 px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Flagship Events</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="event-card p-8 rounded-xl hover-lift cursor-pointer" onclick="toggleEventDetails(this)">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-orange-600 mb-2">Annual AIR Show</h3>
+                            <p class="text-gray-600 mb-2">Spring Semester • Rutgers Student Center</p>
+                            <p class="text-gray-700">Our flagship cultural showcase featuring traditional and contemporary South Asian performances...</p>
+                        </div>
+                        <span class="text-2xl text-orange-500">+</span>
+                    </div>
+                    <div class="hidden mt-6 pt-6 border-t border-gray-200">
+                        <p class="text-gray-700 mb-4">The AIR Show is our premier annual event, featuring dance performances, musical acts, fashion shows, and cultural exhibitions. This multi-hour spectacular celebrates the diversity of South Asian culture and attracts hundreds of attendees from across the Rutgers community.</p>
+                        <div class="flex space-x-4">
+                            <button class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-full transition-colors duration-300">Learn More</button>
+                            <button class="border border-orange-500 text-orange-500 hover:bg-orange-50 px-6 py-2 rounded-full transition-colors duration-300">Past Shows</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="event-card p-8 rounded-xl hover-lift cursor-pointer" onclick="toggleEventDetails(this)">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-orange-600 mb-2">Cultural Workshops</h3>
+                            <p class="text-gray-600 mb-2">Monthly • Various Locations</p>
+                            <p class="text-gray-700">Interactive sessions exploring South Asian arts, cuisine, languages, and traditions...</p>
+                        </div>
+                        <span class="text-2xl text-orange-500">+</span>
+                    </div>
+                    <div class="hidden mt-6 pt-6 border-t border-gray-200">
+                        <p class="text-gray-700 mb-4">Our workshop series includes cooking classes, dance tutorials, language lessons, art workshops, and discussions on South Asian history and contemporary issues. These intimate gatherings foster learning and community building.</p>
+                        <div class="flex space-x-4">
+                            <button class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-full transition-colors duration-300">Join Workshop</button>
+                            <button class="border border-orange-500 text-orange-500 hover:bg-orange-50 px-6 py-2 rounded-full transition-colors duration-300">Schedule</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="event-card p-8 rounded-xl hover-lift cursor-pointer" onclick="toggleEventDetails(this)">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-orange-600 mb-2">Festival Celebrations</h3>
+                            <p class="text-gray-600 mb-2">Seasonal • Campus-wide</p>
+                            <p class="text-gray-700">Celebrating major South Asian festivals including Diwali, Holi, Eid, and more...</p>
+                        </div>
+                        <span class="text-2xl text-orange-500">+</span>
+                    </div>
+                    <div class="hidden mt-6 pt-6 border-t border-gray-200">
+                        <p class="text-gray-700 mb-4">We organize campus-wide celebrations for major South Asian festivals, featuring traditional foods, decorations, performances, and educational components. These events welcome the entire Rutgers community to experience our rich cultural traditions.</p>
+                        <div class="flex space-x-4">
+                            <button class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-full transition-colors duration-300">Upcoming Festivals</button>
+                            <button class="border border-orange-500 text-orange-500 hover:bg-orange-50 px-6 py-2 rounded-full transition-colors duration-300">Photo Gallery</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="event-card p-8 rounded-xl hover-lift cursor-pointer" onclick="toggleEventDetails(this)">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-orange-600 mb-2">Professional Networking</h3>
+                            <p class="text-gray-600 mb-2">Quarterly • Alumni Events</p>
+                            <p class="text-gray-700">Connecting current students with successful South Asian alumni and professionals...</p>
+                        </div>
+                        <span class="text-2xl text-orange-500">+</span>
+                    </div>
+                    <div class="hidden mt-6 pt-6 border-t border-gray-200">
+                        <p class="text-gray-700 mb-4">Our professional development events feature panel discussions, mentorship opportunities, career workshops, and networking sessions with accomplished alumni working in various industries across the globe.</p>
+                        <div class="flex space-x-4">
+                            <button class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-full transition-colors duration-300">Next Event</button>
+                            <button class="border border-orange-500 text-orange-500 hover:bg-orange-50 px-6 py-2 rounded-full transition-colors duration-300">Alumni Network</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Leadership Section -->
+    <section id="leadership" class="py-20 px-6 bg-gradient-to-br from-orange-50 to-yellow-50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Leadership Structure</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="event-card p-6 rounded-xl hover-lift text-center">
+                    <div class="text-4xl mb-4">👑</div>
+                    <h3 class="text-lg font-bold mb-2 text-gray-800">Executive Board</h3>
+                    <p class="text-gray-600 text-sm">President, VP, Secretary, Treasurer leading strategic direction</p>
+                </div>
+                <div class="event-card p-6 rounded-xl hover-lift text-center">
+                    <div class="text-4xl mb-4">🎨</div>
+                    <h3 class="text-lg font-bold mb-2 text-gray-800">Cultural Committee</h3>
+                    <p class="text-gray-600 text-sm">Organizing events, performances, and cultural programming</p>
+                </div>
+                <div class="event-card p-6 rounded-xl hover-lift text-center">
+                    <div class="text-4xl mb-4">📱</div>
+                    <h3 class="text-lg font-bold mb-2 text-gray-800">Digital Team</h3>
+                    <p class="text-gray-600 text-sm">Managing social media, website, and digital outreach</p>
+                </div>
+                <div class="event-card p-6 rounded-xl hover-lift text-center">
+                    <div class="text-4xl mb-4">🎓</div>
+                    <h3 class="text-lg font-bold mb-2 text-gray-800">Alumni Council</h3>
+                    <p class="text-gray-600 text-sm">Multi-generational guidance and mentorship programs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Join Section -->
+    <section id="join" class="py-20 px-6 cultural-bg text-white">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-8">Join Our Community</h2>
+            <p class="text-xl mb-12 opacity-90">Be part of Rutgers' premier South Asian cultural organization</p>
+            
+            <div class="max-w-md mx-auto">
+                <button class="bg-white text-orange-600 px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition-colors duration-300 hover-lift">
+                    Contact Us to Learn More
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="py-12 px-6 bg-gray-800 text-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="text-2xl">🇮🇳</div>
+                        <div class="text-xl font-bold">Rutgers AIR</div>
+                    </div>
+                    <p class="text-gray-400">Association of Indians at Rutgers - Celebrating 60+ years of South Asian heritage and culture.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><button class="hover:text-white transition-colors" onclick="scrollToSection('about')">About Us</button></li>
+                        <li><button class="hover:text-white transition-colors" onclick="scrollToSection('events')">Events</button></li>
+                        <li><button class="hover:text-white transition-colors" onclick="scrollToSection('leadership')">Leadership</button></li>
+                        <li><button class="hover:text-white transition-colors">Alumni</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Connect</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><button class="hover:text-white transition-colors">📧 Email Us</button></li>
+                        <li><button class="hover:text-white transition-colors">📱 Instagram</button></li>
+                        <li><button class="hover:text-white transition-colors">📘 Facebook</button></li>
+                        <li><button class="hover:text-white transition-colors">🐦 Twitter</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Campus</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Rutgers University</li>
+                        <li>New Brunswick, NJ</li>
+                        <li>Student Activities</li>
+                        <li>Involvement Fair</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Rutgers AIR - Association of Indians at Rutgers. Celebrating heritage, building community.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            document.getElementById('mobileMenu').style.transform = 'translateX(0)';
+        });
+        
+        document.getElementById('closeMenu').addEventListener('click', () => {
+            document.getElementById('mobileMenu').style.transform = 'translateX(100%)';
+        });
+        
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+            document.getElementById('mobileMenu').style.transform = 'translateX(100%)';
+        }
+        
+        // Animate counters
+        function animateCounter(elementId, targetValue) {
+            const element = document.getElementById(elementId);
+            const startValue = 0;
+            const duration = 2000;
+            const startTime = performance.now();
+            
+            function updateCounter(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const currentValue = Math.floor(startValue + (targetValue - startValue) * progress);
+                
+                element.textContent = currentValue + (elementId === 'years' ? '+' : '');
+                
+                if (progress < 1) {
+                    requestAnimationFrame(updateCounter);
+                }
+            }
+            
+            requestAnimationFrame(updateCounter);
+        }
+        
+        // Toggle event details
+        function toggleEventDetails(eventElement) {
+            const details = eventElement.querySelector('div:last-child');
+            const icon = eventElement.querySelector('span');
+            
+            if (details.classList.contains('hidden')) {
+                details.classList.remove('hidden');
+                icon.textContent = '−';
+            } else {
+                details.classList.add('hidden');
+                icon.textContent = '+';
+            }
+        }
+        
+        // Timeline animation on scroll
+        function animateTimeline() {
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            
+            timelineItems.forEach(item => {
+                const rect = item.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.8) {
+                    item.classList.add('visible');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', animateTimeline);
+        animateTimeline(); // Initial check
+        
+        // Form submission
+        document.getElementById('membershipForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const form = e.target;
+            const button = form.querySelector('button');
+            const originalText = button.textContent;
+            
+            button.textContent = 'Welcome to AIR! 🎉';
+            button.style.background = '#10b981';
+            
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.style.background = '';
+                form.reset();
+            }, 3000);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97f537eb01e69d36',t:'MTc1NzkwODg0MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
